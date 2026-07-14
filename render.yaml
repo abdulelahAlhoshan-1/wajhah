@@ -1,0 +1,18 @@
+# Render Blueprint — single Web Service (frontend + API).
+# Create the service from this repo in the Render dashboard, or use
+# "New > Blueprint" with this file. You can also configure manually
+# using the Build/Start commands documented in the README.
+
+services:
+  - type: web
+    name: wajhah
+    runtime: node
+    plan: free
+    # --include=dev ensures Vite/TypeScript are available even when
+    # NODE_ENV=production is set on the service.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
